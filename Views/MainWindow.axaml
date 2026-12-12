@@ -1,0 +1,85 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:avaloniaEdit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+        x:Class="Views.MainWindow"
+        Width="1200" Height="800"
+        Title="Professional Notepad"
+        Name="RootWindow">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="_File">
+        <MenuItem Header="_New" InputGesture="Ctrl+N" Click="NewFile_Click"/>
+        <MenuItem Header="_Open..." InputGesture="Ctrl+O" Click="OpenFile_Click"/>
+        <MenuItem Header="_Save" InputGesture="Ctrl+S" Click="Save_Click"/>
+        <MenuItem Header="Save _As..." InputGesture="Ctrl+Shift+S" Click="SaveAs_Click"/>
+        <Separator/>
+        <MenuItem Name="RecentMenu" Header="_Recent Files"/>
+        <Separator/>
+        <MenuItem Header="E_xit" Click="Exit_Click"/>
+      </MenuItem>
+      <MenuItem Header="_Edit">
+        <MenuItem Header="_Undo" InputGesture="Ctrl+Z" Click="Undo_Click"/>
+        <MenuItem Header="_Redo" InputGesture="Ctrl+Y" Click="Redo_Click"/>
+        <Separator/>
+        <MenuItem Header="Cu_t" InputGesture="Ctrl+X" Click="Cut_Click"/>
+        <MenuItem Header="_Copy" InputGesture="Ctrl+C" Click="Copy_Click"/>
+        <MenuItem Header="_Paste" InputGesture="Ctrl+V" Click="Paste_Click"/>
+        <Separator/>
+        <MenuItem Header="_Find" InputGesture="Ctrl+F" Click="Find_Click"/>
+        <MenuItem Header="_Replace" InputGesture="Ctrl+H" Click="Replace_Click"/>
+      </MenuItem>
+      <MenuItem Header="_View">
+        <MenuItem Header="_Word Wrap" Name="WordWrapMenu" ToggleType="CheckBox" Click="WordWrap_Click"/>
+        <MenuItem Header="_Line Numbers" Name="LineNumbersMenu" ToggleType="CheckBox" IsChecked="False" Click="LineNumbers_Click"/>
+        <MenuItem Header="_Dark Mode" Name="DarkModeMenu" ToggleType="CheckBox" IsChecked="True" Click="DarkMode_Click"/>
+        <MenuItem Header="_Markdown Preview" Name="MarkdownMenu" ToggleType="CheckBox" Click="MarkdownPreview_Click"/>
+        <MenuItem Header="_Status Bar" Name="StatusBarMenu" ToggleType="CheckBox" IsChecked="True" Click="StatusBar_Click"/>
+        <MenuItem Header="_Auto Save" Name="AutoSaveMenu" ToggleType="CheckBox" IsChecked="False" Click="AutoSave_Click"/>
+      </MenuItem>
+      <MenuItem Header="_Window">
+        <MenuItem Header="_Close Tab" InputGesture="Ctrl+W" Click="CloseTab_Click"/>
+      </MenuItem>
+    </Menu>
+
+    <Border DockPanel.Dock="Top" Name="FindPanel" IsVisible="False" Padding="8">
+      <Grid ColumnDefinitions="Auto,*,Auto,*,Auto,Auto" ColumnSpacing="6">
+        <TextBlock Text="Find:" VerticalAlignment="Center"/>
+        <TextBox Name="FindBox" Grid.Column="1" MinWidth="240"/>
+        <TextBlock Text="Replace:" Grid.Column="2" VerticalAlignment="Center"/>
+        <TextBox Name="ReplaceBox" Grid.Column="3" MinWidth="200"/>
+        <Button Content="Replace" Grid.Column="4" Click="Replace_ClickButton"/>
+        <Button Content="Replace All" Grid.Column="5" Click="ReplaceAll_Click"/>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Name="StatusBar" Height="26" Padding="8,3">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+        <TextBlock Name="StatusText" Text="Ready"/>
+        <TextBlock Name="PositionText" Grid.Column="1" Margin="12,0" Text="Ln 1, Col 1"/>
+        <TextBlock Name="LanguageText" Grid.Column="2" Margin="12,0" Text="Plain Text"/>
+        <TextBlock Name="EncodingText" Grid.Column="3" Text="UTF-8"/>
+      </Grid>
+    </Border>
+
+    <Grid Name="EditorGrid">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="5"/>
+        <ColumnDefinition Width="0"/>
+      </Grid.ColumnDefinitions>
+      <TabControl Name="Tabs" Grid.Column="0" SelectionChanged="Tabs_SelectionChanged"/>
+      <GridSplitter Name="PreviewSplitter"
+                    Grid.Column="1"
+                    Width="5"
+                    IsVisible="False"
+                    ResizeDirection="Columns"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+      <Border Name="PreviewBorder" Grid.Column="2" IsVisible="False" BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}" BorderThickness="1,0,0,0" Padding="12">
+        <ScrollViewer>
+          <StackPanel Name="MarkdownPreview" Spacing="6"/>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </DockPanel>
+</Window>

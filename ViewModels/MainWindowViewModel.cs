@@ -1,0 +1,1 @@
+using CommunityToolkit.Mvvm.ComponentModel; public partial class MainWindowViewModel:ObservableObject{}

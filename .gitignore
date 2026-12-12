@@ -1,0 +1,25 @@
+# Build output
+bin/
+obj/
+
+# Publish output
+dist/
+
+# Rider
+.idea/
+
+# Visual Studio
+.vs/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log

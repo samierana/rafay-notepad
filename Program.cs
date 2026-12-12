@@ -1,0 +1,1 @@
+using Avalonia; class Program{public static void Main(string[] a)=>BuildAvaloniaApp().StartWithClassicDesktopLifetime(a); public static AppBuilder BuildAvaloniaApp()=>AppBuilder.Configure<App>().UsePlatformDetect();}
